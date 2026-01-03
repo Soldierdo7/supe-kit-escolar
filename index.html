@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Super Kit Escolar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(120deg,#ff4d6d,#ff9a3c);animation:gradientBG 15s ease infinite;color:#333;}
+@keyframes gradientBG{0%{background:linear-gradient(120deg,#ff4d6d,#ff9a3c);}50%{background:linear-gradient(120deg,#ff9a3c,#f9d423);}100%{background:linear-gradient(120deg,#ff4d6d,#ff9a3c);}}
+.container{max-width:480px;margin:auto;padding:20px;background:rgba(255,255,255,0.97);border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.25);}
+h1{font-family:'Montserrat',sans-serif;text-align:center;color:#e63946;font-size:34px;margin-bottom:15px;}
+.benefits{background:#ffe6e6;border-radius:20px;padding:15px;margin-bottom:15px;text-align:center;}
+.benefits p{margin:6px 0;font-weight:600;color:#e63946;font-size:14px;}
+.urgency{text-align:center;margin:20px 0;font-weight:700;color:#e63946;font-size:16px;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+.kit-options{display:flex;flex-direction:column;gap:15px;margin-bottom:20px;}
+.kit-card{background:#fff;border-radius:20px;padding:15px;box-shadow:0 8px 20px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s,border 0.3s;cursor:pointer;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;}
+.kit-card img{width:90%;max-width:200px;border-radius:15px;margin-bottom:10px;transition:transform 0.3s;}
+.kit-card:hover img{transform:scale(1.05);}
+.kit-card.selected{border-color:#2ecc71;transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,0.25);}
+.kit-card h3{color:#e63946;font-size:22px;margin-bottom:5px;font-family:'Montserrat',sans-serif;}
+.kit-card ul{list-style:none;margin-top:5px;}
+.kit-card ul li{margin:4px 0;font-size:14px;}
+.kit-price{font-size:20px;font-weight:700;color:#2ecc71;margin-top:8px;}
+.kit-old-price{font-size:16px;color:#999;text-decoration:line-through;margin-right:8px;}
+.kit-badge{position:absolute;top:10px;right:10px;background:#ffcd00;color:#333;font-weight:700;padding:5px 10px;border-radius:15px;font-size:12px;animation:blink 1s infinite;}
+@keyframes blink{0%,50%,100%{opacity:1;}25%,75%{opacity:0;}}
+form label{font-weight:600;display:block;margin-top:12px;}
+form input, form select{width:100%;padding:16px;margin-top:5px;border-radius:14px;border:1px solid #ccc;font-size:16px;transition:border 0.3s,box-shadow 0.3s;}
+form input:focus, form select:focus{border-color:#2ecc71;box-shadow:0 0 10px rgba(46,204,113,0.5);}
+#addressSection,#pixSection{display:none;animation:fadeIn 0.7s forwards;margin-top:20px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+form button{width:100%;padding:20px;margin-top:20px;background:linear-gradient(90deg,#2ecc71,#27ae60);color:white;font-size:20px;font-weight:700;border:none;border-radius:14px;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;}
+form button:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.pix{text-align:center;}
+.pix img{width:240px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.25);transition:transform 0.3s;}
+.pix img:hover{transform:scale(1.05);}
+.pix p{margin-top:10px;font-weight:600;font-size:14px;color:#e63946;}
+.testimonials{margin:20px 0;}
+.testimonial{background:#ffe6e6;border-radius:15px;padding:10px;margin-bottom:10px;font-size:14px;font-weight:500;color:#e63946;}
+.footer{text-align:center;font-size:12px;color:#555;margin-top:25px;}
+@media(max-width:480px){h1{font-size:28px;} .kit-card img{width:100%;}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎒 Super Kit Escolar</h1>
+
+<div class="benefits">
+<p>🚚 Envio rápido para todo o Brasil</p>
+<p>💳 Pagamento seguro via PIX</p>
+<p>⭐ Kits completos e revisados por especialistas</p>
+</div>
+
+<div class="urgency">⏰ Últimos kits disponíveis!</div>
+
+<div class="kit-options">
+<div class="kit-card selected" data-kit="completo">
+<div class="kit-badge">Mais vendido ⭐</div>
+<img src="kit-completo.png" alt="Kit Completo">
+<h3>Kit Completo ⭐</h3>
+<ul><li>✔ Mochila</li><li>✔ Estojo</li><li>✔ Cadernos</li><li>✔ Lápis, canetas, cola, régua</li><li>✔ Tesoura e pasta</li></ul>
+<div>
+<span class="kit-old-price">R$ 179,90</span>
+<span class="kit-price">R$ 139,90</span>
+</div>
+</div>
+
+<div class="kit-card" data-kit="basico">
+<img src="kit-basico.png" alt="Kit Básico">
+<h3>Kit Básico</h3>
+<ul><li>✔ Mochila</li><li>✔ Estojo</li><li>✔ Cadernos</li></ul>
+<div>
+<span class="kit-old-price">R$ 129,90</span>
+<span class="kit-price">R$ 99,90</span>
+</div>
+</div>
+
+<div class="kit-card" data-kit="premium">
+<img src="kit-premium.png" alt="Kit Premium">
+<h3>Kit Premium</h3>
+<ul><li>✔ Mochila Premium</li><li>✔ Estojo Completo</li><li>✔ Cadernos capa dura</li><li>✔ Kit completo de material</li></ul>
+<div>
+<span class="kit-old-price">R$ 229,90</span>
+<span class="kit-price">R$ 179,90</span>
+</div>
+</div>
+</div>
+
+<form id="orderForm">
+<input type="hidden" name="kit" id="selectedKit" value="completo">
+
+<div id="addressSection">
+<label>Modelo</label>
+<select name="modelo" required>
+<option value="masculino">Masculino</option>
+<option value="feminino">Feminino</option>
+</select>
+
+<label>Nome Completo</label>
+<input type="text" name="nome" placeholder="Digite seu nome completo" required>
+
+<label>Endereço Completo</label>
+<input type="text" name="endereco" placeholder="Rua, número, bairro" required>
+
+<label>CEP</label>
+<input type="text" name="cep" placeholder="00000-000" required>
+
+<label>Estado</label>
+<input type="text" name="estado" placeholder="Digite o estado" required>
+
+<label>Cidade</label>
+<input type="text" name="cidade" placeholder="Digite a cidade" required>
+
+<label>Telefone (WhatsApp)</label>
+<input type="tel" name="telefone" placeholder="(00) 90000-0000" required>
+<p style="font-size:12px;color:#e63946;margin-top:4px;">⚡ Você receberá o ID/código de entrega pelo WhatsApp!</p>
+
+<div id="pixSection" class="pix">
+<p><strong>Pagamento via PIX</strong></p>
+<img src="qr-pix.png" alt="QR Code PIX">
+<p>Após o pagamento, seu pedido será enviado!</p>
+</div>
+
+<button type="submit">FINALIZAR PEDIDO</button>
+</div>
+</form>
+
+<div class="testimonials">
+<div class="testimonial">"Excelente kit, meus filhos adoraram!"</div>
+<div class="testimonial">"Entrega rápida e produto de qualidade."</div>
+<div class="testimonial">"Ótima experiência de compra! Recomendo."</div>
+</div>
+
+<div class="footer">Compra 100% segura • Atendimento rápido</div>
+</div>
+
+<script>
+// ===== KIT seleção com scroll automático
+const kitCards = document.querySelectorAll('.kit-card');
+const selectedInput = document.getElementById('selectedKit');
+const addressSection = document.getElementById('addressSection');
+const pixSection = document.getElementById('pixSection');
+
+kitCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    kitCards.forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedInput.value = card.dataset.kit;
+
+    // Mostra o formulário e rola para ele
+    addressSection.style.display='block';
+    pixSection.style.display='none';
+    addressSection.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+});
+
+// ===== Libera PIX somente quando todos os campos preenchidos
+const addressInputs = addressSection.querySelectorAll('input, select');
+addressInputs.forEach(input=>{
+  input.addEventListener('input',()=>{
+    const allFilled = Array.from(addressInputs).every(i=>i.value.trim()!=='');
+    pixSection.style.display = allFilled ? 'block':'none';
+  });
+});
+</script>
+</body>
+</html>
